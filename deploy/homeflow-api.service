@@ -1,0 +1,24 @@
+# Sample systemd unit for the HomeFlow FastAPI backend.
+# Install: sudo cp deploy/homeflow-api.service /etc/systemd/system/
+#          sudo systemctl daemon-reload && sudo systemctl enable --now homeflow-api
+[Unit]
+Description=HomeFlow FastAPI backend
+After=network.target mysql.service
+
+[Service]
+User=homeflow
+Group=homeflow
+WorkingDirectory=/srv/homeflow/fastapi_backend
+EnvironmentFile=/srv/homeflow/fastapi_backend/.env
+# Run Alembic migrations before starting the API (optional; can also be a separate deploy step)
+ExecStartPre=/srv/homeflow/venv/bin/alembic upgrade head
+ExecStart=/srv/homeflow/venv/bin/uvicorn main:app --host 127.0.0.1 --port 8000 --workers 2 --proxy-headers --forwarded-allow-ips=127.0.0.1
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/var/lib/homeflow/backups /var/log/homeflow
+
+[Install]
+WantedBy=multi-user.target

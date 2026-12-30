@@ -1,0 +1,427 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------ */
+/*  HomeFlow monochrome design tokens                                  */
+/*  Light: white surfaces, black ink.  Dark: near-black surfaces,      */
+/*  white ink.  Only black, white and neutral grays are used.          */
+/* ------------------------------------------------------------------ */
+:root {
+  --c-page: #f7f7f7;
+  --c-surface: #ffffff;
+  --c-panel: #f7f7f7;
+  --c-soft: #f1f1f1;
+  --c-hover: #f4f4f4;
+  --c-ink: #111111;
+  --c-muted: #666666;
+  --c-faint: #999999;
+  --c-line: #e5e5e5;
+  --c-brand: #111111;
+  --c-brand-hover: #2b2b2b;
+  --c-brand-ink: #ffffff;
+  --c-brand-soft: #f1f1f1;
+  --c-inverse: #111111;
+  --c-inverse-ink: #ffffff;
+  --c-good: #171717;
+  --c-good-soft: #efefef;
+  --c-bad: #404040;
+  --c-bad-soft: #f1f1f1;
+  --c-warn: #525252;
+  --c-warn-soft: #f4f4f4;
+  --c-chart-1: #111111;
+  --c-chart-2: #a3a3a3;
+  --c-chart-3: #525252;
+  --c-chart-4: #d4d4d4;
+  --c-chart-5: #737373;
+  --c-chart-6: #bdbdbd;
+  --c-chart-grid: #e5e5e5;
+  --c-overlay: rgba(0, 0, 0, 0.5);
+  --sh-card: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --sh-pop: 0 16px 48px rgba(0, 0, 0, 0.16);
+  color-scheme: light;
+}
+
+.dark {
+  --c-page: #0a0a0a;
+  --c-surface: #121212;
+  --c-panel: #171717;
+  --c-soft: #1f1f1f;
+  --c-hover: #1c1c1c;
+  --c-ink: #f5f5f5;
+  --c-muted: #a3a3a3;
+  --c-faint: #737373;
+  --c-line: #262626;
+  --c-brand: #f5f5f5;
+  --c-brand-hover: #d4d4d4;
+  --c-brand-ink: #111111;
+  --c-brand-soft: #1f1f1f;
+  --c-inverse: #f5f5f5;
+  --c-inverse-ink: #111111;
+  --c-good: #f5f5f5;
+  --c-good-soft: #1f1f1f;
+  --c-bad: #a3a3a3;
+  --c-bad-soft: #1c1c1c;
+  --c-warn: #d4d4d4;
+  --c-warn-soft: #1c1c1c;
+  --c-chart-1: #f5f5f5;
+  --c-chart-2: #8c8c8c;
+  --c-chart-3: #c9c9c9;
+  --c-chart-4: #525252;
+  --c-chart-5: #b0b0b0;
+  --c-chart-6: #686868;
+  --c-chart-grid: #262626;
+  --c-overlay: rgba(0, 0, 0, 0.72);
+  --sh-card: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --sh-pop: 0 18px 50px rgba(0, 0, 0, 0.65);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-page: var(--c-page);
+  --color-surface: var(--c-surface);
+  --color-panel: var(--c-panel);
+  --color-soft: var(--c-soft);
+  --color-hover: var(--c-hover);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-faint: var(--c-faint);
+  --color-line: var(--c-line);
+  --color-brand: var(--c-brand);
+  --color-brand-dark: var(--c-brand-hover);
+  --color-brand-soft: var(--c-brand-soft);
+  --color-brand-ink: var(--c-brand-ink);
+  --color-inverse: var(--c-inverse);
+  --color-inverse-ink: var(--c-inverse-ink);
+  --color-good: var(--c-good);
+  --color-good-soft: var(--c-good-soft);
+  --color-bad: var(--c-bad);
+  --color-bad-soft: var(--c-bad-soft);
+  --color-warn: var(--c-warn);
+  --color-warn-soft: var(--c-warn-soft);
+  --color-chart-1: var(--c-chart-1);
+  --color-chart-2: var(--c-chart-2);
+  --color-chart-3: var(--c-chart-3);
+  --color-chart-4: var(--c-chart-4);
+  --color-chart-5: var(--c-chart-5);
+  --color-chart-6: var(--c-chart-6);
+  --color-chart-grid: var(--c-chart-grid);
+  /* legacy aliases kept so older classes keep compiling */
+  --color-navy: var(--c-inverse);
+  --color-navy-soft: var(--c-brand-hover);
+  --font-sans: 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, system-ui, -apple-system, sans-serif;
+  --shadow-card: var(--sh-card);
+  --shadow-pop: var(--sh-pop);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  html {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-width: 0;
+    max-width: 100%;
+    background-color: var(--c-page);
+    color: var(--c-ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-x: clip;
+  }
+
+  #root {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  img,
+  svg,
+  canvas {
+    max-width: 100%;
+  }
+
+  * {
+    border-color: var(--c-line);
+  }
+
+  ::selection {
+    background: var(--c-brand);
+    color: var(--c-brand-ink);
+  }
+
+  :where(a, button, [role='button'], summary):focus-visible {
+    outline: 2px solid var(--c-brand);
+    outline-offset: 2px;
+  }
+
+  input[type='date'],
+  input[type='month'] {
+    min-height: 2.5rem;
+  }
+
+  select option {
+    background-color: var(--c-surface);
+    color: var(--c-ink);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--c-faint);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer components {
+  .input-base {
+    @apply w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-sm text-ink transition outline-none placeholder:text-faint hover:border-faint/70 focus:border-brand focus:ring-2 focus:ring-brand/10 disabled:cursor-not-allowed disabled:bg-panel disabled:text-faint;
+  }
+
+  .card-base {
+    @apply rounded-xl border border-line bg-surface shadow-card;
+  }
+
+  .table-base {
+    @apply w-full border-collapse text-left text-sm;
+    table-layout: fixed;
+  }
+
+  .table-base thead th {
+    @apply border-b border-line bg-panel px-4 py-3 text-[11px] font-semibold tracking-wider text-muted uppercase whitespace-normal sm:whitespace-nowrap;
+  }
+
+  .table-base tbody td {
+    @apply border-b border-line px-4 py-3.5 align-middle whitespace-normal sm:whitespace-nowrap;
+  }
+
+  .table-base tbody tr:last-child td {
+    @apply border-b-0;
+  }
+
+  .table-base tbody tr:hover td {
+    @apply bg-hover;
+  }
+
+  .table-base tfoot td {
+    @apply whitespace-normal sm:whitespace-nowrap;
+  }
+
+  .table-compact thead th {
+    @apply px-3;
+  }
+
+  .table-compact tbody td {
+    @apply px-3;
+  }
+
+  .table-compact tfoot td {
+    @apply px-3;
+  }
+
+  .hf-card-hover {
+    @apply transition duration-200 hover:border-faint/70 hover:shadow-pop;
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  .table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Touch-friendly targets on phones and tablets. Kept in the base layer so
+   utility classes (hidden, flex, min-w-0, etc.) can still override display
+   and compact sizing where a layout genuinely needs it. */
+@layer base {
+  @media (max-width: 1023px), (pointer: coarse) {
+    button,
+    a[href],
+    [role='button'],
+    .hf-touch-target {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      min-width: 44px;
+      max-width: 100%;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a[href] {
+      padding-top: 0.25rem;
+      padding-bottom: 0.25rem;
+    }
+
+    input:not([type='checkbox']):not([type='radio']):not([type='range']),
+    select {
+      min-height: 44px;
+      font-size: 16px;
+    }
+
+    .hf-nav-link {
+      min-height: 44px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .hf-mobile-card {
+      min-width: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Recharts theming                                                   */
+/* ------------------------------------------------------------------ */
+.recharts-default-tooltip {
+  background-color: var(--c-surface) !important;
+  border: 1px solid var(--c-line) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--sh-pop) !important;
+  color: var(--c-ink) !important;
+  font-size: 12px !important;
+}
+
+.recharts-tooltip-label {
+  color: var(--c-ink) !important;
+  font-weight: 600 !important;
+  margin-bottom: 4px !important;
+}
+
+.recharts-tooltip-item {
+  color: var(--c-muted) !important;
+}
+
+.recharts-legend-item-text {
+  color: var(--c-muted) !important;
+  font-size: 12px;
+}
+
+.recharts-surface:focus {
+  outline: none;
+}
+
+@keyframes hf-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hf-scale-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes hf-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes hf-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.hf-fade-up {
+  animation: hf-fade-up 0.3s ease both;
+}
+
+.hf-scale-in {
+  animation: hf-scale-in 0.2s ease both;
+}
+
+.hf-toast-in {
+  animation: hf-toast-in 0.2s ease both;
+}
+
+.hf-skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--c-soft);
+}
+
+.hf-skeleton::after {
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(90deg, transparent, var(--c-hover), transparent);
+  animation: hf-shimmer 1.4s infinite;
+  content: '';
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  main {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+}

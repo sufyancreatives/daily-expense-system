@@ -1,0 +1,43 @@
+services:
+  - type: web
+    name: homeflow-api
+    env: python
+    buildCommand: bash start.sh
+    startCommand: uvicorn serve_spa:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: COOKIE_SECURE
+        value: true
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: FRONTEND_URL
+        value: https://homeflow-api.onrender.com
+      - key: CORS_ORIGINS
+        value: https://homeflow-api.onrender.com
+      - key: SUPER_ADMIN_EMAIL
+        value: admin@homeflow.app
+      - key: SUPER_ADMIN_NAME
+        value: Platform Administrator
+      - key: SUPER_ADMIN_PASSWORD
+        sync: false
+      - key: EMAIL_TRANSPORT
+        value: smtp
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: 587
+      - key: SMTP_USERNAME
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_FROM
+        value: no-reply@homeflow.app
+      - key: SMTP_USE_TLS
+        value: true
+      - key: SMTP_USE_SSL
+        value: false
+      - key: EMAIL_FROM_NAME
+        value: HomeFlow
